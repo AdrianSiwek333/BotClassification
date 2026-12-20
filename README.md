@@ -46,34 +46,34 @@ Celem projektu jest przeprowadzenie klasyfikacji kont użytkowników platformy v
     
 ## 2. Eksploracja i analiza danych
   - Opis zbioru danych/zmiennych
-  - Analiza wartości brakujących i odstających
+  - Analiza wartości brakujących
+  - Konstrukcja nowych cech
   - Czyszczenie i kodowanie danych 
   - Analiza statystyczna zmiennych 
     
-## 3. Wizualizacja danych
-  - Wizualizacja rozkładów danych oraz zależności między cechami a klasą docelową
-  - Eksploracyjna analiza danych 
-    
-## 4. Przetwarzanie danych
-  - Podział na zbiór testowy i treningowy 
+## 3. Przetwarzanie danych
+  - Podział na zbiór uczący i walidacyjny
   - Badanie korelacji zmiennych 
   - Skalowanie 
   - Wybór cech 
     
-## 5. Stworzenie modeli
-  - Wybór modeli i optymalizacja hiperparametrów
+## 4. Stworzenie modeli
+  - Wybór modeli
   - Ocena skuteczności modeli, walidacja krzyżowa
+  - Porównanie wyników na zbiorze uczącym i walidacyjnym
     
-## 6. Podsumowanie wyników i wnioski
+## 5. Podsumowanie wyników i wnioski
   - Podsumowanie badania i sformułowanie wniosków
 
 ## Wyniki 
 
-| Model                 | Accuracy | Precision | Recall | ROC-AUC |
-|-----------------------|----------|-----------|--------|---------|
-| Las Losowy            |  0.956   |   0.953   | 0.960  |  0.956  |
-| Gradient Boosting     |  0.967   |   0.957   | 0.977  |  0.966  |
-| Regresja Logistyuczna |  0.955   |   0.950   | 0.962  |  0.955  |
+Wyniki modeli na zbiorze walidacyjnym (30% danych):
+
+| Model                | Trafność | Czułość | Specyficzność | Precyzja | F1 score | AUC   |
+|----------------------|----------|---------|---------------|----------|----------|-------|
+| Las Losowy           |  0.951   |  0.951  |     0.951     |  0.951   |  0.951   | 0.989 |
+| Gradient Boosting    |  0.965   |  0.976  |     0.954     |  0.956   |  0.966   | 0.994 |
+| Regresja Logistyczna |  0.937   |  0.945  |     0.929     |  0.931   |  0.938   | 0.979 |
 
 
 ## Zbiór danych znajdziesz [tutaj](http://kaggle.com/datasets/juice0lover/users-vs-bots-classification).
