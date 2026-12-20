@@ -374,8 +374,8 @@ story = []
 # --- Strona 1: cel, zbiór danych, przygotowanie ----------------------------
 story += [
     P("Klasyfikacja kont: użytkownicy vs boty", title),
-    P("Projekt z przedmiotu Metody Data Mining · Adrian Siwek (223296), Mateusz Pszczółkowski (223315), "
-      "Kamil Pracki (223510)", subtitle),
+    P("Projekt z przedmiotu Metody Data Mining · Adrian Siwek (223296), Mateusz Pszczółkowski (223315)"
+, subtitle),
     Spacer(1, 8),
     P("1. Cel i zbiór danych", h1),
     P("Celem projektu jest zbudowanie modelu <b>klasyfikacji binarnej</b>, który na podstawie publicznie "
@@ -398,7 +398,6 @@ story += [
                             f"{n_raw_attrs - sum(c.startswith(('has_', 'is_', 'can_')) for c in raw.columns) - len(ACTIVITY_COLS)} pozostałych"],
         ["Nowe cechy", f"{len(new_features)} skonstruowanych na potrzeby projektu (sekcja 3)"],
         ["Braki danych", f"{pct(missing_total)} wszystkich wartości to <i>null</i> lub „Unknown”"],
-        ["Duplikaty", f"{pct(dup_rows.mean(), 1)} wierszy to dokładne kopie innych rekordów"],
         ["Podział", f"70% zbiór uczący ({len(y_train)} kont), 30% zbiór walidacyjny ({len(y_val)} kont)"],
     ], [3.6 * cm, PAGE_W - 3.6 * cm]),
     Spacer(1, 6),
@@ -412,7 +411,7 @@ story += [
       "profilu. Braki rozkładają się bardzo nierówno: u botów "
       f"brakuje średnio {pct(missing_by_class[1])} pól, u użytkowników {pct(missing_by_class[0])}. "
       f"{pct(no_posts[1])} botów i {pct(no_posts[0])} użytkowników nie ma żadnych danych o postach, a liczba "
-      f"subskrybentów jest nieznana dla {pct(no_subs[1])} botów wobec {pct(no_subs[0])} użytkowników. "
+      f"subskrybentów jest nieznana dla {pct(no_subs[1])} botów i {pct(no_subs[0])} użytkowników. "
       "Sam brak informacji jest więc silnym sygnałem klasy."),
     P("<b>Różnice między klasami.</b> Użytkownicy znacznie częściej mają zdjęcie "
       f"({pct(rate['has_photo'][0])} vs {pct(rate['has_photo'][1])} botów), numer telefonu "
@@ -435,8 +434,8 @@ story += [
         "przekonwertowano na typ numeryczny.",
         "<b>Wartości odstające pozostawiono</b> - nietypowe wartości aktywności są właśnie sygnałem bota, "
         "a ich usunięcie osłabiłoby zdolność modelu do rozpoznawania kont nieautentycznych.",
-        "Cały proces zapisano jako <i>Pipeline</i> scikit-learn (czyszczenie → kodowanie → log-transformacja "
-        "→ standaryzacja → selekcja cech), dzięki czemu te same kroki trafiają na zbiór uczący i walidacyjny.",
+        "Cały proces zapisano jako <i>Pipeline</i> scikit-learn (czyszczenie -> kodowanie -> log-transformacja "
+        "-> standaryzacja -> selekcja cech), dzięki czemu te same kroki trafiają na zbiór uczący i walidacyjny.",
         "Rozkłady cech aktywności są silnie prawoskośne (większość kont ma wartości bliskie zera, nieliczne - "
         "ekstremalnie wysokie), stąd późniejsza transformacja logarytmiczna.",
     ]),
@@ -554,7 +553,7 @@ cv_gap = max(abs(cv_scores[m].mean() - valid_scores[m]["Trafność"]) for m in b
 
 story += [
     P("5. Modele klasyfikacyjne", h1),
-    P("Porównano trzy techniki o różnej naturze - dwie zespołowe metody drzewiaste i model liniowy:"),
+    P("Porównano trzy techniki o różnej naturze - dwie metody drzewiaste i model liniowy:"),
     *bullets([
         "<b>Las losowy</b> - wiele drzew decyzyjnych uczonych na próbach bootstrap i losowych podzbiorach "
         "cech; predykcja przez głosowanie. Redukuje wariancję pojedynczego drzewa.",
