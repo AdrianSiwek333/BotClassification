@@ -381,7 +381,7 @@ story += [
     P("Celem projektu jest zbudowanie modelu <b>klasyfikacji binarnej</b>, który na podstawie publicznie "
       "widocznych danych profilu odróżnia konta prawdziwych użytkowników portalu vk.com (<i>target</i> = 0) "
       "od botów (<i>target</i> = 1). Wykorzystano zbiór <i>Users vs Bots Classification</i> z serwisu "
-      "Kaggle (juice0lover). Klasy są idealnie zbalansowane, więc trafność nie jest zawyżana przez "
+      "Kaggle. Klasy są idealnie zbalansowane, więc trafność nie jest zawyżana przez "
       "dominującą klasę."),
     Spacer(1, 2),
     table([
