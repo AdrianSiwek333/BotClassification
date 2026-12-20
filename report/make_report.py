@@ -1,4 +1,4 @@
-"""Generuje raport PDF (max 6 stron) na podstawie analizy z analysis.ipynb.
+"""Generuje raport PDF na podstawie analizy z analysis.ipynb.
 
 Skrypt uruchamia komórki kodu z notatnika (te same kroki przygotowania danych,
 selekcji cech i trenowania modeli), a następnie na podstawie otrzymanych
@@ -15,17 +15,17 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-from reportlab.lib import colors  # noqa: E402
-from reportlab.lib.enums import TA_CENTER  # noqa: E402
-from reportlab.lib.pagesizes import A4  # noqa: E402
-from reportlab.lib.styles import ParagraphStyle  # noqa: E402
-from reportlab.lib.units import cm  # noqa: E402
-from reportlab.pdfbase import pdfmetrics  # noqa: E402
-from reportlab.pdfbase.ttfonts import TTFont  # noqa: E402
-from reportlab.platypus import (  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np 
+import pandas as pd 
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_CENTER
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.units import cm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import (  
     Image,
     KeepTogether,
     PageBreak,
@@ -35,7 +35,7 @@ from reportlab.platypus import (  # noqa: E402
     Table,
     TableStyle,
 )
-from sklearn.metrics import confusion_matrix, roc_curve  # noqa: E402
+from sklearn.metrics import confusion_matrix, roc_curve  
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "report"
@@ -665,8 +665,7 @@ story += [
         "duplikaty przed podziałem.",
     ]),
     Spacer(1, 4),
-    P("<b>Kody:</b> pełna analiza i przygotowanie danych - <i>analysis.ipynb</i>; generowanie raportu - "
-      "<i>report/make_report.py</i> (wyniki raportu liczone są bezpośrednio z kodu notatnika).", small),
+    P("<b>Kody:</b> pełna analiza i przygotowanie danych - <i>analysis.ipynb</i>;", small),
 ]
 
 doc = SimpleDocTemplate(str(OUT_DIR / "raport.pdf"), pagesize=A4, leftMargin=1.6 * cm,
